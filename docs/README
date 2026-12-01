@@ -50,6 +50,22 @@ x86 ELF binaries (see https://pdos.csail.mit.edu/6.828/).
 Then run "make TOOLPREFIX=i386-jos-elf-". Now install the QEMU PC
 simulator and run "make qemu".
 
+SOURCE LAYOUT
+
+  boot/      x86 bootloader and boot sector signing
+  kernel/    kernel code, private headers, and linker script
+  include/   shared headers
+  user/      shell, commands, and user library
+  tests/     xv6 test programs
+  tools/     filesystem builder, debugger helpers, and print tools
+  docs/      documentation and license
+  build/     generated objects, binaries, and disk images
+
+Run make targets from the repository root. "make" builds both disk
+images, and "make clean" removes the build/ directory.
+The optional "make bochs" and "make print" targets need Bochs and
+the print utilities (mpage and Ghostscript), respectively.
+
 USING NIX AND DIRENV (x86-64 Linux)
 
 With Nix flakes enabled and direnv installed and hooked into your shell,
@@ -62,3 +78,7 @@ At the xv6 shell prompt, run "forktest" and then "usertests". Look for
 "fork test OK" and "ALL TESTS PASSED". To leave QEMU, press Ctrl-a, then x.
 To run tests without saving changes to the disk images, boot with
 "make qemu-nox QEMUEXTRA=-snapshot".
+
+For debugging, run "make qemu-nox-gdb" and then run
+"gdb -x build/.gdbinit" from the repository root in another terminal
+with the development environment loaded.
