@@ -49,3 +49,16 @@ will need to install a cross-compiler gcc suite capable of producing
 x86 ELF binaries (see https://pdos.csail.mit.edu/6.828/).
 Then run "make TOOLPREFIX=i386-jos-elf-". Now install the QEMU PC
 simulator and run "make qemu".
+
+USING NIX AND DIRENV (x86-64 Linux)
+
+With Nix flakes enabled and direnv installed and hooked into your shell,
+run "direnv allow" once from this directory. Then run "make qemu-nox".
+Without direnv, run "nix develop path:. --command make qemu-nox" instead.
+If switching from a different compiler, run "make clean" in the dev shell
+before rebuilding. This removes any existing xv6 disk images.
+
+At the xv6 shell prompt, run "forktest" and then "usertests". Look for
+"fork test OK" and "ALL TESTS PASSED". To leave QEMU, press Ctrl-a, then x.
+To run tests without saving changes to the disk images, boot with
+"make qemu-nox QEMUEXTRA=-snapshot".
